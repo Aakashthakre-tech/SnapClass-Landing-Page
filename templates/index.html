@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% set title = "SnapClass | Smart Attendance. Powered by AI." %}
+{% set meta_description = "Transform classroom attendance with SnapClass: AI-assisted face recognition, voice attendance, subject enrollment, and attendance records." %}
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> AI-assisted classroom attendance</span>
+      <h1>Smart attendance.<br><span>More time to teach.</span></h1>
+      <p class="hero-description">Make roll call a smoother part of the class routine. SnapClass brings face recognition, optional voice attendance, and teacher-reviewed records together in one clear workflow.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary-soft btn-lg" href="{{ url_for('launch_app') }}">Get started <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <a class="btn btn-outline-soft btn-lg" href="#features">Explore features <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-icon"><i class="bi bi-person-check-fill" aria-hidden="true"></i></div>
+        <p><strong>Made for both sides of the classroom</strong><span>Thoughtful workflows for teachers and students.</span></p>
+      </div>
+    </div>
+    <div class="hero-visual reveal reveal-delay">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span><i class="bi bi-shield-lock" aria-hidden="true"></i> snapclass.app / take-attendance</span>
+          <i class="bi bi-three-dots" aria-hidden="true"></i>
+        </div>
+        <div class="classroom-preview" aria-label="Illustrative classroom preview with four detected student faces">
+          <img src="{{ url_for('static', filename='images/classroom-demo.svg') }}" alt="Illustrative classroom scene with four students seated at their desks">
+          <div class="face-detection face-detection-one" aria-hidden="true"><span>Student 1</span></div>
+          <div class="face-detection face-detection-two" aria-hidden="true"><span>Student 2</span></div>
+          <div class="face-detection face-detection-three" aria-hidden="true"><span>Student 3</span></div>
+          <div class="face-detection face-detection-four" aria-hidden="true"><span>Student 4</span></div>
+          <div class="classroom-screenshot-inset" aria-hidden="true"><img src="{{ url_for('static', filename='images/screens/teacher-records.png') }}" alt=""></div>
+        </div>
+        <div class="browser-status"><span><i class="bi bi-check-circle-fill" aria-hidden="true"></i> 4 students matched</span><span>Ready for review</span></div>
+      </div>
+      <div class="hero-float-note"><span class="note-check"><i class="bi bi-check-lg" aria-hidden="true"></i></span><span><b>Teacher reviewed</b><small>Attendance stays in your hands</small></span></div>
+      <p class="hero-visual-caption">Illustrative photo preview · Real SnapClass screens below</p>
+    </div>
+  </div>
+  <div class="hero-bottom container"><span>LESS TIME ON ROLL CALL</span><i class="bi bi-plus-lg" aria-hidden="true"></i><span>MORE TIME FOR LEARNING</span><span class="hero-bottom-line"></span><span>CLASSROOM READY</span></div>
+</section>
+
+<section class="stats-section" aria-label="SnapClass at a glance">
+  <div class="container stats-strip">
+    <div class="stat-item reveal"><strong><span data-count="students">0</span><small>+</small></strong><span>students tested</span></div>
+    <div class="stat-item reveal"><strong><span data-count="accuracy">0</span><small>%</small></strong><span>match accuracy</span></div>
+    <div class="stat-item reveal"><strong><span data-count="classrooms">0</span><small>+</small></strong><span>classrooms supported</span></div>
+  </div>
+</section>
+
+<section class="section-pad feature-section" id="features">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow eyebrow-muted">THE EVERYDAY CLASSROOM, REIMAGINED</span>
+      <h2>Attendance should take<br><span class="text-gradient">moments, not minutes.</span></h2>
+      <p>Everything teachers and students need to get class set up, check attendance, and keep useful records.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card feature-card-wide reveal">
+        <div class="feature-card-copy"><span class="feature-icon icon-purple"><i class="bi bi-person-bounding-box" aria-hidden="true"></i></span><span class="card-index">01 / RECOGNIZE</span><h3>AI face recognition</h3><p>Analyze classroom photos against enrolled student face profiles to prepare an attendance list. Teachers review the results before anything is saved.</p><a href="{{ url_for('features') }}#face" aria-label="Learn about AI face recognition"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+        <img class="feature-screenshot" src="{{ url_for('static', filename='images/screens/photo-capture.png') }}" alt="SnapClass photo capture and upload screen" loading="lazy">
+      </article>
+      <article class="feature-card feature-card-voice reveal">
+        <span class="feature-icon icon-pink"><i class="bi bi-mic" aria-hidden="true"></i></span><span class="card-index">02 / LISTEN</span><h3>Voice attendance</h3><p>An alternative audio-matching path is available for students with enrolled voice profiles.</p>
+        <div class="feature-waveform is-idle" data-waveform aria-hidden="true">{% for bar in range(16) %}<span></span>{% endfor %}</div>
+        <button class="wave-toggle" type="button" aria-label="Play voice attendance waveform" aria-pressed="false" data-wave-toggle><i class="bi bi-play-fill" aria-hidden="true"></i> Preview waveform</button>
+        <a class="feature-card-link" href="{{ url_for('features') }}#voice" aria-label="Learn about voice attendance"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="feature-card reveal">
+        <span class="feature-icon icon-blue"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></span><span class="card-index">03 / ORGANIZE</span><h3>Subject management</h3><p>Create subjects with a code, name, and section, then see student and class counts.</p>
+        <img class="feature-thumb" src="{{ url_for('static', filename='images/screens/teacher-subjects.png') }}" alt="SnapClass teacher subject management screen" loading="lazy">
+        <a href="{{ url_for('features') }}#subjects" aria-label="Learn about subject management"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="feature-card reveal">
+        <span class="feature-icon icon-mint"><i class="bi bi-qr-code" aria-hidden="true"></i></span><span class="card-index">04 / CONNECT</span><h3>Simple enrollment</h3><p>Students join using the teacher’s subject code or a shareable QR enrollment link.</p>
+        <img class="feature-thumb feature-thumb-small" src="{{ url_for('static', filename='images/screens/student-dashboard.png') }}" alt="SnapClass student dashboard" loading="lazy">
+        <a href="{{ url_for('features') }}#enrollment" aria-label="Learn about student enrollment"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="feature-card reveal">
+        <span class="feature-icon icon-yellow"><i class="bi bi-clipboard2-check" aria-hidden="true"></i></span><span class="card-index">05 / CONFIRM</span><h3>Review before saving</h3><p>Check present and absent results, discard them, or confirm to save the session.</p>
+        <img class="feature-thumb feature-thumb-small" src="{{ url_for('static', filename='images/screens/teacher-records.png') }}" alt="SnapClass teacher attendance records" loading="lazy">
+        <a href="{{ url_for('features') }}#management" aria-label="Learn about attendance review"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </article>
+      <article class="feature-card reveal">
+        <span class="feature-icon icon-indigo"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span><span class="card-index">06 / UNDERSTAND</span><h3>Attendance records</h3><p>Teachers can review session summaries; students can see totals for each subject.</p>
+        <img class="feature-thumb feature-thumb-small" src="{{ url_for('static', filename='images/screens/student-dashboard.png') }}" alt="SnapClass student attendance totals" loading="lazy">
+        <a href="{{ url_for('features') }}#reports" aria-label="Learn about attendance records"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </article>
+    </div>
+    <div class="center-link"><a href="{{ url_for('features') }}">Explore all features <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<section class="section-pad home-workflow-section" id="workflow">
+  <div class="container">
+    <div class="workflow-heading reveal">
+      <div><span class="eyebrow eyebrow-muted">A CLEAR FLOW FOR EVERY ROLE</span><h2>From sign-in to<br>attendance records.</h2></div>
+      <p>Teachers manage subjects and confirm attendance. Students join those subjects and follow their own attendance totals.</p>
+    </div>
+    <div class="workflow-tabs" role="tablist" aria-label="Choose a workflow">
+      <button class="workflow-tab is-active" id="teacher-tab" role="tab" type="button" aria-selected="true" aria-controls="teacher-panel" data-workflow-tab="teacher"> <i class="bi bi-person-workspace" aria-hidden="true"></i> Teacher</button>
+      <button class="workflow-tab" id="student-tab" role="tab" type="button" aria-selected="false" aria-controls="student-panel" data-workflow-tab="student" tabindex="-1"><i class="bi bi-backpack" aria-hidden="true"></i> Student</button>
+    </div>
+    <div class="home-flow-grid reveal">
+      <article class="home-flow-card home-flow-teacher" id="teacher-panel" role="tabpanel" aria-labelledby="teacher-tab" data-workflow-panel="teacher">
+        <div class="home-flow-card-heading"><span class="workflow-label teacher-label"><i class="bi bi-person-workspace" aria-hidden="true"></i> TEACHER</span><span class="home-flow-role">Set up · take attendance · monitor</span></div>
+        <ol class="home-flow-steps">
+          <li><span>01</span><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i><div><h3>Sign in</h3><p>Open the teacher account to manage your classes.</p></div></li>
+          <li><span>02</span><i class="bi bi-journal-plus" aria-hidden="true"></i><div><h3>Create a subject</h3><p>Add the subject name, code, and section.</p></div></li>
+          <li><span>03</span><i class="bi bi-qr-code" aria-hidden="true"></i><div><h3>Share the join code</h3><p>Invite students with the subject code or QR link.</p></div></li>
+          <li><span>04</span><i class="bi bi-camera" aria-hidden="true"></i><div><h3>Take attendance</h3><p>Select a subject, then use classroom photos or the voice option.</p></div></li>
+          <li><span>05</span><i class="bi bi-clipboard2-check" aria-hidden="true"></i><div><h3>Review and save</h3><p>Check the results and confirm before saving the session.</p></div></li>
+          <li><span>06</span><i class="bi bi-bar-chart-line" aria-hidden="true"></i><div><h3>Monitor records</h3><p>Review saved attendance sessions for each subject.</p></div></li>
+        </ol>
+      </article>
+      <article class="home-flow-card home-flow-student" id="student-panel" role="tabpanel" aria-labelledby="student-tab" data-workflow-panel="student" hidden>
+        <div class="home-flow-card-heading"><span class="workflow-label student-label"><i class="bi bi-backpack" aria-hidden="true"></i> STUDENT</span><span class="home-flow-role">Sign in · join · keep track</span></div>
+        <ol class="home-flow-steps">
+          <li><span>01</span><i class="bi bi-person-check" aria-hidden="true"></i><div><h3>Register and sign in</h3><p>Create a profile and use face sign-in to access the student dashboard.</p></div></li>
+          <li><span>02</span><i class="bi bi-key" aria-hidden="true"></i><div><h3>Join a subject</h3><p>Enter the join code shared by your teacher or open the QR link.</p></div></li>
+          <li><span>03</span><i class="bi bi-collection" aria-hidden="true"></i><div><h3>View your subjects</h3><p>See the classes you have joined in one place.</p></div></li>
+          <li><span>04</span><i class="bi bi-calendar2-check" aria-hidden="true"></i><div><h3>Track attendance</h3><p>Check your attendance entries and present totals by subject.</p></div></li>
+        </ol>
+      </article>
+    </div>
+    <p class="workflow-footnote"><i class="bi bi-shield-check" aria-hidden="true"></i> Recognition suggests results; teachers review and confirm before records are saved.</p>
+  </div>
+</section>
+
+<section class="section-pad voice-section" id="voice">
+  <div class="container voice-layout">
+    <div class="voice-copy reveal"><span class="eyebrow eyebrow-muted">A FLEXIBLE WAY TO TAKE ATTENDANCE</span><h2>Choose the flow<br>that fits your class.</h2><p>Alongside photo-based face recognition, SnapClass includes an optional audio-matching path for students with enrolled voice profiles. Teachers stay in control of every attendance record.</p><a class="btn btn-outline-soft" href="{{ url_for('features') }}#voice">Discover voice attendance <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="voice-demo-card reveal reveal-delay">
+      <div class="voice-demo-top"><span class="voice-demo-icon"><i class="bi bi-soundwave" aria-hidden="true"></i></span><span><b>Voice attendance</b><small>Optional matching method</small></span><span class="voice-live-dot" aria-hidden="true"></span></div>
+      <div class="voice-demo-wave" aria-label="Decorative animated audio waveform">{% for bar in range(16) %}<span></span>{% endfor %}</div>
+      <div class="voice-demo-bottom"><span><i class="bi bi-info-circle" aria-hidden="true"></i> For enrolled voice profiles</span><span>Teacher review required</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad faq-section" id="faq">
+  <div class="container faq-layout">
+    <div class="faq-intro reveal"><span class="eyebrow eyebrow-muted">GOOD TO KNOW</span><h2>Questions,<br>answered.</h2><p>Get a quick overview of how SnapClass fits into your classroom routine.</p></div>
+    <div class="faq-list reveal reveal-delay">
+      <details class="faq-item"><summary>How does SnapClass take attendance?</summary><p>Teachers choose a subject, capture or upload classroom photos for face analysis, and review the suggested attendance list before saving it.</p></details>
+      <details class="faq-item"><summary>Can students join a class themselves?</summary><p>Yes. Students can enter the subject code shared by their teacher or open a QR enrollment link.</p></details>
+      <details class="faq-item"><summary>Is voice attendance required?</summary><p>No. It is an optional alternative for students who have an enrolled voice profile. The primary photo-based attendance workflow remains available.</p></details>
+      <details class="faq-item"><summary>Who confirms the attendance records?</summary><p>Teachers review the recognition results and confirm them before the session is saved. Students can view their attendance totals in their dashboard.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad home-about-section" id="about">
+  <div class="container home-about-layout">
+    <div class="home-about-copy reveal">
+      <span class="eyebrow eyebrow-muted">ABOUT SNAPCLASS</span>
+      <h2>Make room for<br>the learning.</h2>
+      <p class="home-about-lead">SnapClass is built to make classroom attendance faster and easier to manage with AI-assisted face recognition and an alternative voice-based flow.</p>
+      <p>Teachers create subjects, students enroll with a join code, and attendance results stay reviewable before they are saved. The goal is to reduce repetitive roll call while keeping teachers in control.</p>
+    </div>
+    <aside class="home-developer-card reveal reveal-delay">
+      <img src="{{ url_for('static', filename='images/Snap_Class.png') }}" alt="SnapClass logo">
+      <div><span class="eyebrow eyebrow-muted">BUILT BY</span><h3>Aakash Thakare</h3><p>A classroom attendance project exploring a more thoughtful use of AI in education.</p></div>
+      <div class="home-developer-links">
+        <a href="mailto:aakashsthakare891@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> Email Aakash</a>
+        <a href="https://github.com/Aakashthakre-tech" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> GitHub profile</a>
+        <a href="https://github.com/Aakashthakre-tech/SnapClass-Deployment" target="_blank" rel="noopener noreferrer"><i class="bi bi-code-square" aria-hidden="true"></i> Project repository</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="bottom-cta-section" id="contact">
+  <div class="container">
+    <div class="bottom-cta reveal">
+      <div><span class="eyebrow eyebrow-light">A BETTER START TO CLASS</span><h2>Make attendance<br>the easy part.</h2><p>Bring a little more time and clarity to your classroom routine. Questions? Reach out directly—this page does not collect or store messages.</p></div>
+      <div class="cta-actions"><a class="btn btn-white btn-lg" href="{{ url_for('launch_app') }}">Launch SnapClass <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a href="mailto:aakashsthakare891@gmail.com">Questions? Get in touch <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

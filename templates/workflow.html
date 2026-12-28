@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% set title = "How SnapClass Works | Teacher and Student Workflows" %}
+{% set meta_description = "Follow the SnapClass teacher and student journeys, from subject creation and enrollment to reviewing and saving attendance." %}
+{% block content %}
+<section class="page-hero workflow-hero">
+  <div class="container page-hero-inner">
+    <div class="page-hero-copy reveal"><span class="eyebrow eyebrow-muted">CLEAR FROM FIRST LOGIN</span><h1>One classroom.<br><span class="text-gradient">Two simple journeys.</span></h1><p>Teachers set up subjects and take attendance. Students enroll, check their subjects, and review attendance totals.</p><div class="hero-actions"><a class="btn btn-primary-soft" href="#teacher-flow">Teacher journey <i class="bi bi-arrow-down"></i></a><a class="btn btn-outline-soft" href="#student-flow">Student journey <i class="bi bi-arrow-down"></i></a></div></div>
+    <div class="workflow-hero-art reveal reveal-delay"><div class="role-bubble teacher-bubble"><span class="role-bubble-icon"><i class="bi bi-person-workspace"></i></span><span><b>Teacher</b><small>Set up &amp; confirm</small></span><i class="bi bi-arrow-right"></i></div><div class="flow-bridge"><span></span><i class="bi bi-arrow-down-up"></i><span></span></div><div class="role-bubble student-bubble"><span class="role-bubble-icon"><i class="bi bi-backpack"></i></span><span><b>Student</b><small>Join &amp; view</small></span><i class="bi bi-arrow-right"></i></div><div class="flow-orbit"></div></div>
+  </div>
+</section>
+
+<section class="workflow-section teacher-workflow section-pad" id="teacher-flow">
+  <div class="container">
+    <div class="workflow-heading reveal"><div><span class="workflow-label teacher-label"><i class="bi bi-person-workspace"></i> FOR TEACHERS</span><h2>From a new subject<br>to a saved session.</h2></div><p>SnapClass keeps the teacher in control at each step—from creating a class to confirming its attendance record.</p></div>
+    <div class="workflow-track teacher-track">
+      {% for name, description, icon in teacher_steps %}
+      <article class="workflow-step reveal">
+        <span class="step-number">{{ "%02d"|format(loop.index) }}</span>
+        <span class="step-icon"><i class="bi bi-{{ icon }}"></i></span>
+        <div><h3>{{ name }}</h3><p>{{ description }}</p></div>
+        {% if not loop.last %}<span class="step-connector" aria-hidden="true"></span>{% endif %}
+      </article>
+      {% endfor %}
+      <article class="workflow-step voice-workflow-step reveal">
+        <span class="step-number">ALT</span>
+        <span class="step-icon"><i class="bi bi-mic"></i></span>
+        <div><h3>Or use voice attendance</h3><p>The reference includes an audio-matching path for enrolled voice profiles; confirm this optional flow works in the live app before relying on it.</p></div>
+      </article>
+    </div>
+    <div class="workflow-endnote teacher-endnote"><i class="bi bi-shield-check"></i><span><b>The teacher confirms.</b> Attendance results can be reviewed or discarded before records are saved.</span></div>
+  </div>
+</section>
+
+<section class="workflow-section student-workflow section-pad" id="student-flow">
+  <div class="container">
+    <div class="workflow-heading reveal"><div><span class="workflow-label student-label"><i class="bi bi-backpack"></i> FOR STUDENTS</span><h2>Join a class.<br>Know where you stand.</h2></div><p>A student profile connects face recognition sign-in, subject enrollment, and per-subject attendance totals.</p></div>
+    <div class="student-flow-layout">
+      <div class="student-steps">
+        {% for name, description, icon in student_steps %}
+        <article class="student-workflow-step reveal">
+          <span class="student-step-index">{{ "%02d"|format(loop.index) }}</span>
+          <span class="student-step-icon"><i class="bi bi-{{ icon }}"></i></span>
+          <div><h3>{{ name }}</h3><p>{{ description }}</p></div>
+        </article>
+        {% endfor %}
+      </div>
+      <aside class="student-flow-card reveal reveal-delay">
+        <div class="flow-card-header"><span class="flow-card-icon"><i class="bi bi-person-check-fill"></i></span><span class="flow-card-label">STUDENT VIEW</span><span class="flow-card-menu"><i class="bi bi-three-dots"></i></span></div>
+        <h3>Your subjects</h3><p>Classes you joined with your teacher’s subject code.</p>
+        <div class="flow-subject-card"><span class="subject-glyph">CS</span><span><b>Computer Science</b><small>CS101 · Section A</small></span><i class="bi bi-arrow-up-right"></i></div>
+        <div class="flow-attendance-card"><div><span>ATTENDANCE ENTRIES</span><b>12</b></div><div><span>MARKED PRESENT</span><b>10</b></div></div>
+        <div class="flow-card-foot"><i class="bi bi-info-circle"></i> Illustrative interface, not live student data.</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="workflow-cta"><div class="container workflow-cta-inner"><div><span class="eyebrow eyebrow-light">READY TO START?</span><h2>Bring your classroom<br>workflow together.</h2></div><a class="btn btn-white btn-lg" href="{{ url_for('launch_app') }}">Launch SnapClass <i class="bi bi-arrow-up-right"></i></a></div></section>
+{% endblock %}

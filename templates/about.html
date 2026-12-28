@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set title = "About SnapClass | Making Attendance Faster Using AI" %}
+{% set meta_description = "Learn about SnapClass, an AI-assisted classroom attendance project by Aakash Thakare, built to make attendance faster and easier to manage." %}
+{% block content %}
+<section class="page-hero about-hero">
+  <div class="container page-hero-inner">
+    <div class="page-hero-copy reveal"><span class="eyebrow eyebrow-muted">WHY SNAPCLASS EXISTS</span><h1>Better classroom<br><span class="text-gradient">time starts here.</span></h1><p>SnapClass is built around a simple idea: attendance should support learning, not interrupt it.</p><a class="btn btn-primary-soft" href="{{ url_for('workflow') }}">Explore the workflow <i class="bi bi-arrow-right"></i></a></div>
+    <div class="about-visual reveal reveal-delay"><div class="about-logo-card"><img src="{{ url_for('static', filename='images/Snap_Class.png') }}" alt="SnapClass camera and graduation cap logo"><span>Making Attendance<br>Faster Using AI</span></div><span class="about-sticker sticker-top"><i class="bi bi-stars"></i> Made for classrooms</span><span class="about-sticker sticker-bottom"><i class="bi bi-heart-fill"></i> Built with care</span><span class="about-dot dot-a"></span><span class="about-dot dot-b"></span></div>
+  </div>
+</section>
+
+<section class="section-pad about-mission-section">
+  <div class="container about-mission-grid">
+    <div class="mission-heading reveal"><span class="eyebrow eyebrow-muted">OUR PURPOSE</span><h2>Making attendance<br><span class="text-gradient">feel less like admin.</span></h2></div>
+    <div class="mission-copy reveal reveal-delay"><p class="mission-lead">SnapClass brings AI-assisted face recognition and an alternative voice workflow into a clear classroom attendance process.</p><p>Teachers create subjects, students join with a code, and a recognition-assisted list can be reviewed before attendance is saved. The aim is to reduce repetitive roll call while keeping the teacher in charge of the final record.</p><p>It is a practical step toward a more thoughtful classroom routine: less time spent on manual check-ins, and more clarity around the classes teachers and students share.</p></div>
+  </div>
+</section>
+
+<section class="vision-section section-pad">
+  <div class="container vision-layout"><div class="vision-copy reveal"><span class="eyebrow eyebrow-light">THE VISION</span><h2>Technology should<br>make room for<br>the human part.</h2><p>We envision classroom tools that take care of repetitive processes simply and responsibly—so educators can focus on the people in the room.</p></div><div class="vision-pillars"><article class="vision-pillar reveal"><span>01</span><div><h3>Useful by design</h3><p>A focused attendance workflow rather than another complicated system.</p></div><i class="bi bi-lightning-charge"></i></article><article class="vision-pillar reveal reveal-delay"><span>02</span><div><h3>Human in the loop</h3><p>Teachers see recognition results and confirm attendance before it is saved.</p></div><i class="bi bi-person-heart"></i></article><article class="vision-pillar reveal"><span>03</span><div><h3>Made for both roles</h3><p>Class setup and records for teachers; enrollment and attendance totals for students.</p></div><i class="bi bi-people"></i></article></div></div>
+</section>
+
+<section class="developer-section section-pad">
+  <div class="container developer-card reveal">
+    <div class="developer-avatar"><img src="{{ url_for('static', filename='images/Teacher.png') }}" alt="Illustration of a teacher holding a magnifying glass"></div>
+    <div class="developer-copy"><span class="eyebrow eyebrow-muted">THE MAKER</span><h2>Built by Aakash Thakare.</h2><p>SnapClass is a project exploring how AI can make classroom attendance more efficient and easier to manage.</p><div class="developer-links"><a href="https://github.com/Aakashthakre-tech" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i> Developer profile <i class="bi bi-arrow-up-right"></i></a><a href="https://github.com/Aakashthakre-tech/SnapClass-Deployment" target="_blank" rel="noopener noreferrer"><i class="bi bi-code-slash"></i> SnapClass project <i class="bi bi-arrow-up-right"></i></a></div></div>
+  </div>
+</section>
+{% endblock %}

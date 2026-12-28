@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set title = "SnapClass | Something needs attention" %}
+{% block content %}
+<section class="error-page">
+  <div class="container">
+    <span class="error-icon"><i class="bi bi-exclamation-circle"></i></span>
+    {% if code == 404 %}
+      <span class="eyebrow eyebrow-muted">PAGE NOT FOUND</span><h1>Looks like this page<br><span class="text-gradient">took a detour.</span></h1><p>That address isn’t part of the SnapClass landing page.</p>
+    {% elif code == 503 %}
+      <span class="eyebrow eyebrow-muted">APP LINK NOT READY</span><h1>One quick setup<br><span class="text-gradient">before launch.</span></h1><p>The configured Streamlit application URL is missing or invalid. Set <code>STREAMLIT_APP_URL</code> to the real deployment URL to enable app launch.</p>
+    {% else %}
+      <span class="eyebrow eyebrow-muted">TEMPORARY ISSUE</span><h1>We hit a small<br><span class="text-gradient">roadblock.</span></h1><p>Please try again shortly.</p>
+    {% endif %}
+    <div class="hero-actions justify-content-center"><a class="btn btn-primary-soft" href="{{ url_for('index') }}">Back to home <i class="bi bi-arrow-left"></i></a><a class="btn btn-outline-soft" href="{{ url_for('contact') }}">Contact</a></div>
+  </div>
+</section>
+{% endblock %}

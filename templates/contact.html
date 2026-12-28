@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set title = "Contact SnapClass | Aakash Thakare" %}
+{% set meta_description = "Contact SnapClass developer Aakash Thakare by email or visit the project on GitHub." %}
+{% block content %}
+<section class="page-hero contact-hero">
+  <div class="container page-hero-inner">
+    <div class="page-hero-copy reveal">
+      <span class="eyebrow eyebrow-muted">GET IN TOUCH</span>
+      <h1>Contact<br><span class="text-gradient">SnapClass.</span></h1>
+      <p>For questions or feedback, email the developer directly. This standalone landing page does not collect or store messages.</p>
+      <div class="contact-link-card">
+        <span><i class="bi bi-envelope" aria-hidden="true"></i></span>
+        <div><small>EMAIL</small><a href="mailto:aakashsthakare891@gmail.com">aakashsthakare891@gmail.com</a></div>
+      </div>
+      <div class="contact-link-card">
+        <span><i class="bi bi-github" aria-hidden="true"></i></span>
+        <div><small>DEVELOPER</small><a href="https://github.com/Aakashthakre-tech" target="_blank" rel="noopener noreferrer">github.com/Aakashthakre-tech <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+      </div>
+      <div class="contact-link-card">
+        <span><i class="bi bi-code-square" aria-hidden="true"></i></span>
+        <div><small>PROJECT</small><a href="https://github.com/Aakashthakre-tech/SnapClass-Deployment" target="_blank" rel="noopener noreferrer">SnapClass-Deployment <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+      </div>
+    </div>
+    <div class="contact-info-panel reveal reveal-delay">
+      <img src="{{ url_for('static', filename='images/Snap_Class.png') }}" alt="SnapClass logo">
+      <h2>Making attendance faster using AI</h2>
+      <p>SnapClass is a classroom attendance project by Aakash Thakare.</p>
+      <a class="btn btn-primary-soft" href="mailto:aakashsthakare891@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> Email Aakash</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

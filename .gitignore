@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.vercel/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+instance/
+secrets/
+*.pem
+*.key
